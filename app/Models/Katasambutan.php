@@ -8,7 +8,6 @@ class Katasambutan extends Model
 {
     protected $table = 'katasambutan';
     protected $fillable = [
-        'judul',
         'deskripsi',
         'nama_kepala_badan',
         'image',

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->text('embed_maps');
             $table->string('alamat');
-            $table->integer('notlp');
+            $table->string('notlp');
             $table->string('email');
             $table->timestamps();
         });

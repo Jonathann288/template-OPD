@@ -18,7 +18,6 @@
                 <thead class="bg-gray-50">
                     <tr>
                         <th class="px-4 py-3 border-b font-semibold text-left">No</th>
-                        <th class="px-4 py-3 border-b font-semibold text-left">Judul</th>
                         <th class="px-4 py-3 border-b font-semibold text-left">Nama Kepala Badan</th>
                         <th class="px-4 py-3 border-b font-semibold text-left">Deskripsi</th>
                         <th class="px-4 py-3 border-b font-semibold text-center">Foto</th>
@@ -29,7 +28,6 @@
                     @foreach ($katasambutan as $item)
                         <tr class="hover:bg-gray-50 transition duration-150">
                             <td class="px-4 py-3 border-b">{{ $loop->iteration }}</td>
-                            <td class="px-4 py-3 border-b">{{ $item->judul }}</td>
                             <td class="px-4 py-3 border-b">{{ $item->nama_kepala_badan }}</td>
                             <td class="px-4 py-3 border-b">{!! $item->deskripsi !!}</td>
                             <td class="px-4 py-3 border-b text-center">
@@ -72,13 +70,6 @@
             </div>
             <form action="{{ route('katasambutan.store') }}" method="POST" enctype="multipart/form-data" class="p-6">
                 @csrf
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Judul<span
-                            class="text-red-500">*</span></label>
-                    <input type="text" name="judul"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200"
-                        required>
-                </div>
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi<span
                             class="text-red-500">*</span></label>
@@ -123,12 +114,6 @@
                     @csrf
                     @method('PUT')
                     <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Judul</label>
-                        <input type="text" name="judul" value="{{ $item->judul }}"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200"
-                            required>
-                    </div>
-                    <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                         <textarea id="editDeskripsi{{ $item->id }}" name="deskripsi" rows="5" class="w-full ..."
                             required>{{ $item->deskripsi }}</textarea>
@@ -162,20 +147,19 @@
         </div>
     @endforeach
 
-    <!-- SweetAlert + Modal Script -->
+    <!-- SWEETALERT + SNACKBAR -->
     <script>
-        // fungsi modal
         function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
-        // Tutup modal dengan ESC
+        // ESC untuk tutup modal
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
                 document.querySelectorAll('[id^="editModal"], #createModal').forEach(m => m.classList.add('hidden'));
             }
         });
 
-        // ==== SWEETALERT2 TANPA CDN (inline build minimal) ====
+        // Sweetalert minimal
         window.Swal = {
             fire: function (opts) {
                 let confirmBtn = `<button id="swal-confirm" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">${opts.confirmButtonText || 'OK'}</button>`;
@@ -183,11 +167,11 @@
                 let modal = document.createElement('div');
                 modal.className = "fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-[99999]";
                 modal.innerHTML = `
-                    <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 text-center">
-                        <h2 class="text-xl font-bold mb-2">${opts.title || ''}</h2>
-                        <p class="mb-4">${opts.text || ''}</p>
-                        <div class="flex justify-center">${confirmBtn}${cancelBtn}</div>
-                    </div>`;
+                        <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 text-center">
+                            <h2 class="text-xl font-bold mb-2">${opts.title || ''}</h2>
+                            <p class="mb-4">${opts.text || ''}</p>
+                            <div class="flex justify-center">${confirmBtn}${cancelBtn}</div>
+                        </div>`;
                 document.body.appendChild(modal);
 
                 return new Promise(resolve => {
@@ -197,7 +181,7 @@
             }
         };
 
-        // event hapus
+        // Hapus konfirmasi
         document.querySelectorAll('.btn-delete').forEach(btn => {
             btn.addEventListener('click', function () {
                 let form = this.closest('form');
@@ -213,25 +197,37 @@
                 });
             });
         });
+
+        // === SNACKBAR ===
+        function showSnackbar(message) {
+            const snackbar = document.createElement('div');
+            snackbar.className = "fixed top-4 right-4 bg-green-600 text-white px-5 py-3 rounded-lg shadow-lg z-[999999] opacity-0 transform translate-y-[-10px] transition-all duration-300";
+            snackbar.innerHTML = message;
+            document.body.appendChild(snackbar);
+            setTimeout(() => snackbar.classList.replace('opacity-0', 'opacity-100'), 50);
+            setTimeout(() => {
+                snackbar.classList.replace('opacity-100', 'opacity-0');
+                setTimeout(() => snackbar.remove(), 500);
+            }, 3000);
+        }
+        
+        @if (session('success'))
+            showSnackbar("{{ session('success') }}");
+        @elseif (session('status'))
+            showSnackbar("{{ session('status') }}");
+        @endif
     </script>
+
     <!-- CKEditor Lokal -->
     <script src="{{ asset('ckeditor/ckeditor.js') }}"></script>
     <script>
-        // Init CKEditor di form Tambah
-        if (document.querySelector('textarea[name="deskripsi"]')) {
-            CKEDITOR.replace('description', {
-                height: 200
-            });
+            if (document.querySelector('textarea[name="deskripsi"]')) {
+            CKEDITOR.replace('description', { height: 200 });
         }
-
-        // Init CKEditor di setiap form Edit
         @foreach ($katasambutan as $item)
             if (document.querySelector('#editDeskripsi{{ $item->id }}')) {
-                CKEDITOR.replace('editDeskripsi{{ $item->id }}', {
-                    height: 200
-                });
+                CKEDITOR.replace('editDeskripsi{{ $item->id }}', { height: 200 });
             }
         @endforeach
     </script>
-
 @endsection

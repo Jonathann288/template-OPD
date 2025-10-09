@@ -61,8 +61,10 @@
                             <td class="border px-4 py-2">{{ $item->tanggal }}</td>
                             <td class="border px-4 py-2">
                                 @if($item->file)
-                                    <a href="{{ route('programKegiatan.download', $item->id) }}"
-                                        class="text-green-600 hover:underline">Unduh</a>
+                                    <p class="text-green-600 hover:underline cursor-pointer"
+                                        onclick="downloadFile('{{ route('programKegiatan.download', $item->id) }}')">
+                                        Unduh
+                                    </p>
                                 @else
                                     <span class="text-gray-400">Tidak ada file</span>
                                 @endif
@@ -89,10 +91,11 @@
                     </div>
                     <div class="mb-1 text-sm"><strong>Tanggal:</strong> {{ $item->tanggal }}</div>
                     <div class="text-sm">
-                        <strong>Unduh:</strong>
                         @if($item->file)
-                            <a href="{{ route('programKegiatan.download', $item->id) }}"
-                                class="text-green-600 hover:underline">Unduh</a>
+                            <p class="text-green-600 hover:underline cursor-pointer"
+                                onclick="downloadFile('{{ route('programKegiatan.download', $item->id) }}')">
+                                Unduh
+                            </p>
                         @else
                             <span class="text-gray-400">Tidak ada file</span>
                         @endif

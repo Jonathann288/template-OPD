@@ -63,8 +63,10 @@
                             <td class="border px-4 py-2">{{ \Carbon\Carbon::parse($item->tanggal)->format('d-m-Y') }}</td>
                             <td class="border px-4 py-2">
                                 @if($item->file)
-                                    <a href="{{ route('produkHukum.download', $item->id) }}"
-                                        class="text-green-600 hover:underline">Unduh</a>
+                                    <p class="text-green-600 hover:underline cursor-pointer"
+                                        onclick="downloadFile('{{ route('produkHukum.download', $item->id) }}')">
+                                        Unduh
+                                    </p>
                                 @else
                                     <span class="text-gray-400">Tidak ada file</span>
                                 @endif
@@ -92,10 +94,11 @@
                     <div class="mb-1 text-sm"><strong>Tanggal:</strong>
                         {{ \Carbon\Carbon::parse($item->tanggal)->format('d-m-Y') }}</div>
                     <div class="text-sm">
-                        <strong>Unduh:</strong>
                         @if($item->file)
-                            <a href="{{ route('produkHukum.download', $item->id) }}"
-                                class="text-green-600 hover:underline">Unduh</a>
+                            <p class="text-green-600 hover:underline cursor-pointer"
+                                onclick="downloadFile('{{ route('produkHukum.download', $item->id) }}')">
+                                Unduh
+                            </p>
                         @else
                             <span class="text-gray-400">Tidak ada file</span>
                         @endif

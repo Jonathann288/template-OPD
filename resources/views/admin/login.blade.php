@@ -28,12 +28,12 @@
             </div>
 
             <div class="relative z-10 text-center">
-                <img src="{{ asset('images/logopertanian.png') }}" alt="Illustration" class="w-4/5 mx-auto floating">
+                <img src="{{ asset('images/logopertanian2.png') }}" alt="Illustration" class="w-4/5 mx-auto floating">
                 <h1 class="text-xl font-semibold text-green-800 mt-6">Sistem Admin Lingkungan Hidup</h1>
                 <p class="text-green-600 mt-2 text-sm">Kelola data dengan mudah</p>
             </div>
         </div>
-
+                                        
         <!-- Bagian Kanan - Form Login -->
         <div class="md:w-1/2 p-8 md:p-10 flex flex-col justify-center">
             <div class="text-center md:text-left mb-6">

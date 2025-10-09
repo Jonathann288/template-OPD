@@ -4,33 +4,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="{{ asset('images/logopertanian.png') }}" type="image/png">
-    <title>@yield('title', 'Portal OPD')</title>
+    <link rel="icon" href="{{ asset('images/logodlhkp.png') }}" type="image/png">
+    <title>@yield('title', 'Dinas Lingkungan Hidup, Kehutanan, dan Pertanahan')</title>
+
+    <!-- Meta SEO -->
+    <meta name="description" content="Dinas Lingkungan Hidup, Kehutanan, dan Pertanahan Provinsi Papua Selatan.">
+    <meta name="keywords"
+        content="DLHKP Papua Selatan, lingkungan hidup, kehutanan, pertanahan, Merauke, pemerintah">
+    <meta name="author" content="Dinas Lingkungan Hidup, Kehutanan, dan Pertanahan Provinsi Papua Selatan">
+    <meta name="robots" content="index, follow">
+    <meta property="og:image" content="{{ asset('images/logodlhkp.png') }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta name="twitter:card" content="summary_large_image">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     <style>
-        /* Fullscreen loader */
-        #loading {
+        /* === LOADING OPENING (hanya di beranda) === */
+        #loading-opening {
             position: fixed;
             inset: 0;
             background: white;
             z-index: 9999;
             display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        #loading-opening img {
+            width: 320px;
+            height: auto;
+            margin-bottom: 20px;
+            animation: zoomIn 1s ease-in-out;
+        }
+
+        /* === LOADING NAVIGASI (antar halaman) === */
+        #loading-page {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9998;
+            display: none;
             justify-content: center;
             align-items: center;
         }
 
-        /* Spinner */
-        .spinner {
-            border: 6px solid #e5e7eb;
-            /* background ring */
-            border-top: 6px solid #16a34a;
-            /* ganti biru ke hijau */
+        #loading-page .spinner {
+            border: 5px solid #e5e7eb;
+            border-top: 5px solid #16a34a;
             border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            animation: spin 1s linear infinite;
+            width: 50px;
+            height: 50px;
+            animation: spin 0.8s linear infinite;
         }
-
 
         @keyframes spin {
             to {
@@ -38,40 +66,69 @@
             }
         }
 
-        /* Scroll to top */
-        #scrollTopBtn {
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Navbar sticky */
+        .navbar-fixed {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 10000;
-            display: none;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        main {
+            padding-top: 5rem;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
         }
     </style>
 </head>
 
 <body class="bg-white text-gray-900 font-sans">
-    <!-- Loading screen -->
-    <div id="loading">
+
+    <!-- LOADING OPENING -->
+    <div id="loading-opening">
+        <img src="{{ asset('images/logodlhkp.png') }}" alt="Logo">
+    </div>
+
+    <!-- LOADING PAGE (navigasi antar halaman) -->
+    <div id="loading-page">
         <div class="spinner"></div>
     </div>
 
+    <!-- CONTENT -->
     <div id="content" style="display:none;">
-        @include('partials.navbar')
+        <div class="navbar-fixed">
+            @include('partials.navbar')
+        </div>
 
-        {{-- Section hero opsional --}}
         @yield('hero')
 
-        <!-- Content -->
         <main class="pt-20 min-h-screen flex flex-col">
             @yield('content')
 
+            {{-- Footer --}}
             <footer class="bg-gray-800 text-white mt-auto">
                 <div class="container mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
-
-                    <!-- Logo dan Kontak -->
                     <div>
                         <div class="flex items-center gap-3 mb-4">
-                            <img src="{{ asset('images/logopertanian.png') }}" alt="Logo" class="w-16 h-15">
+                            <img src="{{ asset('images/logodlhkp.png') }}" alt="Logo" class="w-16 h-15">
                             <div>
                                 <h3 class="font-bold text-lg">Dinas Lingkungan Hidup</h3>
                                 <p class="text-sm">PROVINSI PAPUA SELATAN</p>
@@ -79,135 +136,107 @@
                         </div>
                         <p class="text-sm mb-2 font-semibold">Alamat :</p>
                         <p class="text-sm mb-4">
-                            Jl. Yobar 1 No.3, Rimba Jaya, Kec. Merauke, Kabupaten Merauke, Papua 99615, Indonesia
+                            Jl. Yobar 1 No.3, Rimba Jaya, Kec. Merauke, Kabupaten Merauke, Papua 99615
                         </p>
                         <p class="text-sm font-semibold">Kontak: <span class="font-normal">0812-7832-3511</span></p>
-                        <p class="text-sm font-semibold">Email:
-                            <a href="mailto:dlh@dlhprovinsipapuaselatan.id" class="hover:underline">
-                                dlh@dlhprovinsipapuaselatan.id
-                            </a>
+                        <p class="hover:underline cursor-pointer"
+                            onclick="window.open('mailto:dlh@dlhprovinsipapuaselatan.id')">
+                            Email: dlh@dlhprovinsipapuaselatan.id
                         </p>
-                        <div class="flex gap-4 mt-4">
-                            <a href="#" class="p-2 border border-gray-400 rounded-full hover:bg-gray-700">
-                                <!-- X / Twitter -->
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
-                                    class="w-5 h-5">
-                                    <path
-                                        d="M19.61 3H22l-5.45 6.23L23 21h-5.78l-4.54-6.65L7.54 21H2l6.29-7.23L2 3h5.79l4.07 6.02L16.85 3h2.76z" />
-                                </svg>
-                            </a>
-                            <a href="#" class="p-2 border border-gray-400 rounded-full hover:bg-gray-700">
-                                <!-- Facebook -->
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
-                                    class="w-5 h-5">
-                                    <path
-                                        d="M22 12a10 10 0 10-11.62 9.88V15.5H8.9V12h1.48V9.75c0-1.46.87-2.27 2.2-2.27.64 0 1.3.11 1.3.11v1.44h-.73c-.72 0-.95.45-.95.9V12h1.62l-.26 3.5h-1.36v6.38A10 10 0 0022 12z" />
-                                </svg>
-                            </a>
-                            <a href="#" class="p-2 border border-gray-400 rounded-full hover:bg-gray-700">
-                                <!-- Instagram -->
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
-                                    class="w-5 h-5">
-                                    <path
-                                        d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3zm5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-2a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
-                                </svg>
-                            </a>
-                            <a href="#" class="p-2 border border-gray-400 rounded-full hover:bg-gray-700">
-                                <!-- YouTube -->
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
-                                    class="w-5 h-5">
-                                    <path
-                                        d="M23.498 6.186a2.995 2.995 0 00-2.11-2.12C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.388.566a2.995 2.995 0 00-2.11 2.12A31.12 31.12 0 000 12a31.12 31.12 0 00.502 5.814 2.995 2.995 0 002.11 2.12C4.495 20.5 12 20.5 12 20.5s7.505 0 9.388-.566a2.995 2.995 0 002.11-2.12A31.12 31.12 0 0024 12a31.12 31.12 0 00-.502-5.814zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" />
-                                </svg>
-                            </a>
-                        </div>
-
                     </div>
 
-
-                    <!-- Aplikasi -->
                     <div>
                         <h3 class="font-semibold text-lg mb-4">Aplikasi</h3>
                         <ul class="space-y-2 text-sm">
-                            <li><a href="#" class="hover:underline">E-Office</a></li>
+                            <li><p class="hover:underline cursor-pointer"
+                                onclick="window.open('https://srikandi.arsip.go.id/auth/login')">Srikandi</p></li>
                             <li><a href="#" class="hover:underline">Sistem Informasi Layanan</a></li>
                             <li><a href="#" class="hover:underline">E-Gov</a></li>
                         </ul>
                     </div>
 
-                    <!-- Jam Pelayanan -->
                     <div>
                         <h3 class="font-semibold text-lg mb-4">Jam Pelayanan</h3>
-                        <p class="text-sm mb-2">Jam Pelayanan Dinas Lingkungan Hidup Papua Selatan :</p>
+                        <p class="text-sm mb-2">Jam Pelayanan DLH Papua Selatan:</p>
                         <ul class="space-y-2 text-sm">
-                            <li><span class="font-bold">Senin - Kamis :</span> 07.30 - 16.00 WIT</li>
-                            <li><span class="font-bold">Jumat :</span> 07.30 - 16.30 WIT</li>
-                            <li><span class="font-bold">Sabtu - Minggu :</span> LIBUR</li>
+                            <li><span class="font-bold">Senin - Kamis:</span> 07.30 - 16.00 WIT</li>
+                            <li><span class="font-bold">Jumat:</span> 07.30 - 16.30 WIT</li>
+                            <li><span class="font-bold">Sabtu - Minggu:</span> LIBUR</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Garis -->
                 <div class="border-t border-gray-700"></div>
 
-                <!-- Copyright -->
                 <div class="text-center py-4 text-sm">
-                    © 2025
-                    <span class="font-bold">KOMINFO Papua Selatan, All Rights Reserved.</span>
+                    © 2025 <span class="font-bold">KOMINFO Papua Selatan, All Rights Reserved.</span>
                 </div>
             </footer>
         </main>
     </div>
 
-    <!-- Tombol Scroll To Top -->
-    <button id="scrollTopBtn" class="p-3 rounded-full bg-green-600 text-white shadow-lg hover:bg-green-700 transition">
-        <!-- Heroicons: Arrow Up -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-            stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-        </svg>
-    </button>
-
     <script>
-        // Hilangkan loading saat halaman selesai dimuat
-        window.addEventListener("load", function () {
-            document.getElementById("loading").style.display = "none";
-            document.getElementById("content").style.display = "block";
-        });
-
-        // Saat klik link, tampilkan loading lagi
         document.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll("a").forEach(function (link) {
+            const opening = document.getElementById("loading-opening");
+            const pageLoader = document.getElementById("loading-page");
+            const content = document.getElementById("content");
+
+            const isHome = window.location.pathname === "/" || window.location.pathname === "/home";
+
+            // Reset splash jika akses ulang ke beranda
+            if (isHome) localStorage.removeItem("sudahOpening");
+
+            const sudahOpening = localStorage.getItem("sudahOpening");
+
+            if (!sudahOpening && isHome) {
+                // Tampilkan splash screen di beranda
+                window.addEventListener("load", function () {
+                    setTimeout(() => {
+                        opening.style.opacity = "0";
+                        setTimeout(() => {
+                            opening.style.display = "none";
+                            content.style.display = "block";
+                        }, 800);
+                    }, 2500);
+                });
+                localStorage.setItem("sudahOpening", "true");
+            } else {
+                // Langsung tampilkan konten
+                opening.style.display = "none";
+                content.style.display = "block";
+            }
+
+            // === LOADING antar halaman ===
+            document.querySelectorAll("a").forEach(link => {
                 link.addEventListener("click", function (e) {
                     const href = this.getAttribute("href");
-                    if (href && href.charAt(0) !== "#" && !href.startsWith("javascript")) {
-                        document.getElementById("loading").style.display = "flex";
-                        document.getElementById("content").style.display = "none";
+                    const isDownload = this.hasAttribute("download") || href.match(/\.(pdf|jpg|png|zip|docx|xlsx)$/i);
+                    if (href && href.charAt(0) !== "#" && !href.startsWith("javascript") && !isDownload) {
+                        e.preventDefault();
+                        pageLoader.style.display = "flex";
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 300);
                     }
                 });
             });
         });
 
-        // Scroll to top button
-        const scrollBtn = document.getElementById("scrollTopBtn");
+        // === FIX: Agar saat tekan tombol BACK tidak stuck di loading ===
+        window.addEventListener("pageshow", function (event) {
+            const pageLoader = document.getElementById("loading-page");
+            const opening = document.getElementById("loading-opening");
+            const content = document.getElementById("content");
 
-        window.addEventListener("scroll", function () {
-            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                scrollBtn.style.display = "block";
-            } else {
-                scrollBtn.style.display = "none";
+            // Jika halaman berasal dari cache (navigasi back/forward)
+            if (event.persisted) {
+                pageLoader.style.display = "none";
+                opening.style.display = "none";
+                content.style.display = "block";
             }
-        });
-
-        scrollBtn.addEventListener("click", function () {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
         });
     </script>
 
     @yield('scripts')
 </body>
-
 </html>

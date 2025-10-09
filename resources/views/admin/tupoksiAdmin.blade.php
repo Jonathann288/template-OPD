@@ -126,13 +126,31 @@
             </div>
         </div>
     @endforeach
-
     <!-- CKEditor -->
     <script src="{{ asset('ckeditor/ckeditor.js') }}"></script>
     <script>
         if (document.querySelector('textarea[name="description"]')) {
             CKEDITOR.replace('description', { height: 200 });
         }
+
+        // === SNACKBAR ===
+        function showSnackbar(message) {
+            const snackbar = document.createElement('div');
+            snackbar.className = "fixed top-4 right-4 bg-green-600 text-white px-5 py-3 rounded-lg shadow-lg z-[999999] opacity-0 transform translate-y-[-10px] transition-all duration-300";
+            snackbar.innerHTML = message;
+            document.body.appendChild(snackbar);
+            setTimeout(() => snackbar.classList.replace('opacity-0', 'opacity-100'), 50);
+            setTimeout(() => {
+                snackbar.classList.replace('opacity-100', 'opacity-0');
+                setTimeout(() => snackbar.remove(), 500);
+            }, 3000);
+        }
+
+        @if (session('success'))
+            showSnackbar("{{ session('success') }}");
+        @elseif (session('status'))
+            showSnackbar("{{ session('status') }}");
+        @endif
 
         @foreach ($tupoksi as $item)
             if (document.querySelector('#editDeskripsi{{ $item->id }}')) {
@@ -143,7 +161,7 @@
 
     <!-- Modal Functions & SweetAlert2 Minimal -->
     <script>
-        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+            function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
         document.addEventListener('keydown', e => {
@@ -160,11 +178,11 @@
                 let modal = document.createElement('div');
                 modal.className = "fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-[99999]";
                 modal.innerHTML = `
-                    <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 text-center">
-                        <h2 class="text-xl font-bold mb-2">${opts.title || ''}</h2>
-                        <p class="mb-4">${opts.text || ''}</p>
-                        <div class="flex justify-center">${confirmBtn}${cancelBtn}</div>
-                    </div>`;
+                        <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 text-center">
+                            <h2 class="text-xl font-bold mb-2">${opts.title || ''}</h2>
+                            <p class="mb-4">${opts.text || ''}</p>
+                            <div class="flex justify-center">${confirmBtn}${cancelBtn}</div>
+                        </div>`;
                 document.body.appendChild(modal);
 
                 return new Promise(resolve => {

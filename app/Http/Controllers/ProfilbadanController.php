@@ -58,7 +58,7 @@ class ProfilbadanController extends Controller
             return back()->with('error', 'Kata Sambutan gagal diperbarui.');
         }
 
-        return redirect()->route('admin.profil-badanAdmin')->with('success', 'Kata Sambutan berhasil diperbarui.');
+        return redirect()->route('admin.profil-badanAdmin')->with('success', 'profil badan berhasil diperbarui.');
     }
 
     public function destroy($id)
@@ -70,6 +70,6 @@ class ProfilbadanController extends Controller
             return back()->with('error', 'Kata Sambutan gagal dihapus.');
         }
 
-        return redirect()->route('admin.profil-badanAdmin')->with('success', 'Kata Sambutan berhasil dihapus.');
+        return redirect()->route('admin.profil-badanAdmin')->with('success', 'Profil badan berhasil dihapus.');
     }
 }

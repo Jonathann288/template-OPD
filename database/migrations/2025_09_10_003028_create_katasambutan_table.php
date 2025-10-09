@@ -12,7 +12,6 @@ return new class extends Migration {
     {
         Schema::create('katasambutan', function (Blueprint $table) {
             $table->id();
-            $table->string('judul');
             $table->text('deskripsi');
             $table->string('nama_kepala_badan');
             $table->string('image')->nullable();

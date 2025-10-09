@@ -16,7 +16,7 @@ class KatasambutanController extends Controller
 
     public function showSambutan()
     {
-        $katasambutan = Katasambutan::all();
+        $katasambutan = Katasambutan::latest()->first();
         return view('opd.sambutan', compact('katasambutan'));
     }
 
@@ -24,7 +24,6 @@ class KatasambutanController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'judul' => 'required',
             'deskripsi' => 'required',
             'nama_kepala_badan' => 'required',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
@@ -36,7 +35,6 @@ class KatasambutanController extends Controller
         }
 
         $simpan = Katasambutan::create([
-            'judul' => $request->judul,
             'deskripsi' => $request->deskripsi,
             'nama_kepala_badan' => $request->nama_kepala_badan,
             'image' => $imagePath,
@@ -54,13 +52,12 @@ class KatasambutanController extends Controller
         $katasambutan = Katasambutan::findOrFail($id);
 
         $request->validate([
-            'judul' => 'required',
             'deskripsi' => 'required',
             'nama_kepala_badan' => 'required',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        $data = $request->only(['judul', 'deskripsi', 'nama_kepala_badan']);
+        $data = $request->only(['deskripsi', 'nama_kepala_badan']);
 
         if ($request->hasFile('image')) {
             if ($katasambutan->image) {

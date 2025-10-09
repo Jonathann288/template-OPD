@@ -1,5 +1,34 @@
 <style>
-    /* Desktop dropdown */
+    /* ======== GLOBAL FIX SCROLL & LAYOUT ======== */
+    html,
+    body {
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* ======== NAVBAR FIXED ======== */
+    header#navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+    }
+
+    header#navbar.scrolled {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+
+    /* ======== DESKTOP DROPDOWN ======== */
     .dropdown-content {
         position: absolute;
         min-width: 220px;
@@ -7,7 +36,7 @@
         border: 1px solid #ddd;
         border-radius: 6px;
         box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.15);
-        z-index: 1;
+        z-index: 50;
         opacity: 0;
         transform: translateY(10px);
         visibility: hidden;
@@ -37,7 +66,7 @@
         color: #16a34a;
     }
 
-    /* Mobile menu animation */
+    /* ======== MOBILE MENU ANIMATION ======== */
     #mobileMenu {
         max-height: 0;
         overflow: hidden;
@@ -50,7 +79,7 @@
         opacity: 1;
     }
 
-    /* Mobile submenu style */
+    /* ======== MOBILE MENU STYLE ======== */
     .mobile-menu-item {
         display: flex;
         justify-content: space-between;
@@ -83,7 +112,6 @@
         color: #16a34a;
     }
 
-    /* Arrow icon rotation */
     .arrow {
         transition: transform 0.3s;
     }
@@ -92,27 +120,28 @@
         transform: rotate(180deg);
     }
 
-    /* Divider line */
     .menu-divider {
         border-bottom: 1px solid #e2e2e2;
     }
 
-    /* Menu aktif hijau */
     .menu-active {
         color: #16a34a !important;
         font-weight: bold !important;
     }
 </style>
 
-<header class="fixed top-0 left-0 w-full bg-white z-50 shadow">
-    <div class="container mx-auto flex items-center justify-between py-4 px-6">
+<!-- ======== HEADER NAVBAR ======== -->
+<header id="navbar">
+    <div class="w-full max-w-screen-xl mx-auto flex items-center justify-between py-4 px-6">
         <!-- Logo -->
         <div class="flex items-center gap-3">
-            <img src="{{ asset('images/logopertanian.png') }}" alt="logo" class="h-15 w-auto object-contain">
-            <div class="flex flex-col">
-                <span class="text-xl font-bold text-gray-900">Dinas Lingkungan Hidup</span>
-                <span class="text-sm font-semibold text-gray-700">Provinsi Papua Selatan</span>
-            </div>
+            <a href="{{ url('/') }}" class="flex items-center gap-3 hover:opacity-80 transition-opacity duration-200">
+                <img src="{{ asset('images/logopertanian.png') }}" alt="logo" class="h-14 w-auto object-contain">
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold text-gray-900">Dinas Lingkungan Hidup, Kehutanan dan Pertanahan</span>
+                    <span class="text-sm font-semibold text-gray-700">Provinsi Papua Selatan</span>
+                </div>
+            </a>
         </div>
 
         <!-- Desktop Menu -->
@@ -205,6 +234,7 @@
             <a href="{{ route('home') }}"
                 class="py-2 menu-divider {{ request()->routeIs('home') ? 'menu-active' : '' }}">Beranda</a>
 
+            <!-- Submenu Mobile -->
             <div class="menu-divider">
                 <div
                     class="mobile-menu-item {{ request()->routeIs('sambutan', 'profil-badanOPD', 'tupoksiOPD', 'struktur-organisasiOPD') ? 'menu-active' : '' }}">
@@ -275,9 +305,9 @@
                 </div>
                 <div class="submenu">
                     <a href="{{ route('berita-terbaru') }}"
-                        class="{{ request()->routeIs('berita-terbaru') ? 'menu-active' : '' }}">Berita Terbaru</a>
-                    <a href="{{ route('kategori') }}"
-                        class="{{ request()->routeIs('kategori') ? 'menu-active' : '' }}">Kategori</a>
+                        class="{{ request()->routeIs('berita-terbaru') ? 'menu-active' : '' }}">Berita Terbaru
+                        <a href="{{ route('kategori') }}"
+                            class="{{ request()->routeIs('kategori') ? 'menu-active' : '' }}">Kategori</a>
                 </div>
             </div>
 
@@ -289,8 +319,9 @@
     </div>
 </header>
 
+<!-- ======== SCRIPT INTERAKTIF ======== -->
 <script>
-    // Hamburger toggle
+    const navbar = document.getElementById('navbar');
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     const iconHamburger = document.getElementById('icon-hamburger');
@@ -302,7 +333,6 @@
         iconClose.classList.toggle('hidden');
     });
 
-    // Mobile submenu toggle
     const menuItems = document.querySelectorAll('.mobile-menu-item');
     menuItems.forEach(item => {
         item.addEventListener('click', () => {
@@ -324,5 +354,13 @@
                 arrow.classList.add('open');
             }
         });
+    });
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 10) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
     });
 </script>
